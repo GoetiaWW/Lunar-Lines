@@ -2,3 +2,5 @@
 /dist/
 *.user
 .vs/
+**/bin/
+**/obj/

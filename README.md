@@ -2,57 +2,44 @@
 
 **By Dev.Goetia**
 
-[**Download the Windows x64 app**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.exe) · [Releases](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases) · [Source](https://github.com/GoetiaWW/Moon-Sweep-Guide/tree/main/src)
+[**Download the plugin for Windows x64**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases) · [Plugin source](plugin/Plugin.cs)
 
-Line up the next pass in Moon Sweepers. The green band estimates where your brushes will sweep. Its near edge marks the brush position, and its side rails help you follow the edge of the last pass.
+Two narrow lines mark the projected edges of your next pass in **Moon Sweepers**. The lines turn with the vehicle and follow the ground. The guide reads the game's current cleaning width every frame, so a suction change or a width upgrade can move both lines automatically.
 
-![Illustration of calibration mode with the green band, dashed rear guides and hotkeys](docs/preview.png)
+**F8** hides or shows the guides. Active brushes use mint green. Idle brushes use muted blue-gray. The guides disappear when you leave the vehicle. No calibration panel or filled box covers the driver.
 
-*Illustrated example with the actual guide renderer. The calibration panel and rear dashes disappear when you finish adjusting.*
+## Test release 1.1.0
 
-## First pass
+Built against locally generated references from Steam build 27529147 on Windows x64. Simulated tests cover steering, terrain slope, changing width, vehicle exit and visibility. Live gameplay verification is pending. The loader below is experimental and its author lists multiplayer as untested. Try a solo session first.
 
-1. Run **MoonSweepGuide.exe** on Windows 10 or 11 x64 with .NET Framework 4.8. Use windowed or borderless mode. The app waits in the notification area while the game is out of focus.
-2. Drive straight across flat dust with the camera centered behind your sweeper. Stop without changing the camera.
-3. Press **F9**. Pick a vehicle setup with **F7**, then press **F10** until the level matches your game's suction setting. Setup 1 starts on High.
-4. Use **↑ / ↓** to place the near edge at the brushes. Use **← / →** to match the cleaned width. Compare the dashed rear lines with the track you just made. Use **Page Up / Page Down** if the angle differs.
-5. Press **F9** again. Settings save automatically. On the next pass, keep one green rail just inside the clean strip.
+## Install
 
-## Width upgrades
+1. Close Moon Sweepers. In Steam, right-click the game and select **Manage → Browse local files**.
+2. Use a BepInEx 6 IL2CPP installation compatible with Unity 6000.6 and metadata v108. For a clean game folder, the [unofficial Moon Sweepers pack 0.1.0](https://github.com/Andrew1431/MoonSweepers-BepInExPack/releases/tag/v0.1.0) is the build reference. Extract the contents of its **BepInExPack** folder beside **MoonSweepers.exe**. Avoid mixing different loaders or overwriting a working setup.
+3. Extract **MoonSweepGuide.zip** into the game folder. Check that the file is at `BepInEx\plugins\MoonSweepGuide\MoonSweepGuide.dll`.
+4. Start the game from Steam. The first launch may take several minutes while the loader prepares game references. Enter a cleaning vehicle and make a straight pass. Change suction and check the spacing. You do not need the old desktop overlay.
 
-Each of the four setups stores five separate widths (Eco, Normal, High, Max, Full), a shared width scale, camera alignment and the last selected level. Assign one setup to each sweeper you drive.
+## How it works
 
-After buying a wider brush, press **F9** and use **+ / −** to scale all five widths in the current setup together. For example, if a measured strip grows from 250 to 300 pixels, change a 100% scale to 120%. Use **← / →** for an individual level if it needs a correction. The scale is relative to your calibration, independent of the game's upgrade numbers.
+The plugin uses the mounted vehicle's sweeping frame, brush offset and computed cleaning width. It prefers the last cleaning sample when it is close and aligned. Each rail samples the terrain in 11 places along the current heading. The lines show the current direction. Steering changes the heading continuously, so a future curved path can differ.
 
-| While the game is focused | Action |
-| --- | --- |
-| F8 | Hide or show the guide |
-| F9 | Start or finish calibration |
-| F7 | Cycle four saved vehicle setups |
-| F10 | Cycle five suction levels |
-| F6 | Switch between filled and outline views |
+The guide reads vehicle data and draws two Unity line renderers. It does not change cleaning, upgrades, saves or networking. No game files, third-party loader, player data or screenshots are distributed with the plugin. This is an unofficial fan project.
 
-| During calibration | Action |
-| --- | --- |
-| + or − (also numpad) | Increase or decrease the setup's scale by 1 percentage point |
-| ← / → | Narrow or widen only the selected suction level |
-| ↑ / ↓ | Move the brush line up or down |
-| Shift + ← / → | Move the entire guide sideways |
-| Shift + ↑ / ↓ | Extend or shorten the guide |
-| Page Up / Page Down | Widen or narrow the far end |
+## Settings and removal
 
-Hold an adjustment key to repeat. The overlay leaves keyboard input available to the game. If a binding overlaps, use the green tray icon for the main controls or change the game's binding.
+After the first run, edit `BepInEx\config\dev.goetia.moonsweepguide.cfg` with the game closed. Defaults are 3.4 m of forward reach, 0.028 m line thickness, 0.055 m lift and idle lines on. Set `ShowIdle = false` to hide the lines when the brushes are off.
 
-## What the guide can show
+To remove the plugin, close the game and remove only the **MoonSweepGuide** folder from **BepInEx/plugins**. If a newly added loader prevents launch, close the game and rename that loader's **winhttp.dll** to **winhttp.dll.disabled**. This disables other mods using the same loader. Keep any pre-existing mod setup intact.
 
-This is a manually calibrated screen overlay. Its starting widths are estimates. It follows the game window, scales with its height, and hides when you switch apps. It cannot tell whether you are driving, sweeping, changing suction or purchasing upgrades. Use F8 in menus or on foot. Use F10 when changing suction. Recheck alignment after changing camera angle or zoom. Turns, slopes and uneven terrain can shift the actual path.
+Check `BepInEx\LogOutput.log` for **Moon Sweep Guide**, the reported width in metres and any errors. Share only the relevant lines after removing personal information.
 
-The standalone app checks the foreground process name, window bounds and shortcut keys. It does not read game memory, capture gameplay, connect to a server or modify game files. No mod loader is required. This is an unofficial fan utility.
+## Development
 
-## Exit, reset or remove
+Use the .NET 8 SDK and a local game installation that has generated **BepInEx/interop**. The plugin targets .NET 6. Replace the example path with your Steam game directory.
 
-Right-click the green icon in the Windows notification area to reset the current setup or exit. To uninstall, exit and delete the executable. To remove saved settings too, delete `%LOCALAPPDATA%\MoonSweepGuide\settings.xml` after exiting.
+```powershell
+dotnet build plugin/MoonSweepGuide.csproj -c Release "-p:GameDir=C:\Games\Moon Sweepers"
+dotnet run --project tests/GuideChecks.csproj -c Release
+```
 
-## Build from source
-
-Run `.\build.ps1` in PowerShell on 64-bit Windows with .NET Framework 4.8. It uses the framework C# compiler, runs the geometry, persistence and window checks, renders the preview and icon, then produces `dist\MoonSweepGuide.exe`. The build needs no external packages. The public executable is unsigned. Compare its SHA-256 hash with the release notes to check your download.
+The output is `plugin/bin/Release/net6.0/MoonSweepGuide.dll`. The tests link the plugin source against small stand-ins for game types, so they run without the game installed. The earlier manual overlay is archived in [legacy](legacy/) for reference.

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Version>1.1.0</Version>
+    <Company>By Dev.Goetia</Company>
+    <Authors>Dev.Goetia</Authors>
+    <Copyright>By Dev.Goetia</Copyright>
+    <AssemblyName>MoonSweepGuide</AssemblyName>
+    <DebugType>none</DebugType>
+    <CoreDir Condition="'$(CoreDir)' == ''">$(GameDir)/BepInEx/core</CoreDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(GameDir)/BepInEx/interop</InteropDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(CoreDir)/BepInEx.Core.dll;$(CoreDir)/BepInEx.Unity.IL2CPP.dll;$(CoreDir)/Il2CppInterop.Runtime.dll;$(CoreDir)/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(InteropDir)/Assembly-CSharp.dll;$(InteropDir)/UnityEngine.CoreModule.dll;$(InteropDir)/Il2Cppmscorlib.dll;$(InteropDir)/Unity.InputSystem.dll" Private="false" />
+  </ItemGroup>
+</Project>
