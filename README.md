@@ -2,7 +2,7 @@
 
 **By Dev.Goetia**
 
-[**Download Windows x64 Setup**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/LunarLinesSetup.exe) · [Plugin only](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases)
+[**Download Windows x64 Setup**](https://github.com/GoetiaWW/Lunar-Lines/releases/latest/download/LunarLinesSetup.exe) · [Plugin only](https://github.com/GoetiaWW/Lunar-Lines/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Lunar-Lines/releases)
 
 ## Automatic installation
 
