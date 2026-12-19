@@ -1,16 +1,20 @@
-# Moon Sweep Guide
+# Lunar Lines
 
 **By Dev.Goetia**
 
-[**Download Windows x64 Setup**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuideSetup.exe) · [Plugin only](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases)
+[**Download Windows x64 Setup**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/LunarLinesSetup.exe) · [Plugin only](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases)
 
 ## Automatic installation
 
-1. Close Moon Sweepers and run **MoonSweepGuideSetup.exe** on Windows 10 or 11 x64 with .NET Framework 4.8.
+1. Close Moon Sweepers and run **LunarLinesSetup.exe** on Windows 10 or 11 x64 with .NET Framework 4.8.
 2. Check the detected Steam folder and click **Yes**. If Steam detection fails, select the folder containing MoonSweepers.exe.
 3. Launch the game through Steam. Allow a few minutes for the first launch. Drive a sweeper and press **F8** to toggle the lines.
 
-Setup is unsigned. It includes the plugin and downloads the [unofficial BepInEx pack 0.1.0](https://github.com/Andrew1431/MoonSweepers-BepInExPack/releases/tag/v0.1.0) from GitHub, checking its SHA-256 before extraction. Internet and write access to the game folder are required. If another loader is present, setup stops to preserve it. See manual installation below.
+Setup is unsigned. It includes the plugin and downloads the [unofficial BepInEx pack 0.1.0](https://github.com/Andrew1431/MoonSweepers-BepInExPack/releases/tag/v0.1.0) from GitHub, checking its SHA-256 before extraction. Internet and write access to the game folder are required. If an unrecognized loader is present, setup stops to preserve it. See manual installation below.
+
+## Uninstall or reinstall
+
+Close the game, open **LunarLinesSetup.exe** again and select **Uninstall**. This also works with the original Moon Sweep Guide 1.1.0 plugin from setup 1.1.1. Download the new installer once if you still have the old EXE. The guide DLL is removed after a hash check. Settings, saves, BepInEx and other mods stay in place. Run setup again to reinstall offline with the same loader.
 
 ## Features
 
@@ -18,7 +22,7 @@ Two narrow lines mark the projected edges of your next pass in **Moon Sweepers**
 
 **F8** hides or shows the guides. Active brushes use mint green. Idle brushes use muted blue-gray. The guides disappear when you leave the vehicle. No calibration panel or filled box covers the driver.
 
-## Setup 1.1.1 · Plugin 1.1.0
+## Setup 1.1.2 · Plugin 1.1.0
 
 Built against Steam build 27529147 on Windows x64. Game logs confirmed plugin startup and a live width reading. Visual alignment and multiplayer remain unverified. The loader is experimental. Try a solo session first.
 
@@ -39,9 +43,9 @@ The guide reads vehicle data and draws two Unity line renderers. It does not cha
 
 After the first run, edit `BepInEx\config\dev.goetia.moonsweepguide.cfg` with the game closed. Defaults are 3.4 m of forward reach, 0.028 m line thickness, 0.055 m lift and idle lines on. Set `ShowIdle = false` to hide the lines when the brushes are off.
 
-To remove the plugin, close the game and remove only the **MoonSweepGuide** folder from **BepInEx/plugins**. If a newly added loader prevents launch, close the game and rename that loader's **winhttp.dll** to **winhttp.dll.disabled**. This disables other mods using the same loader. Keep any pre-existing mod setup intact.
+To remove the plugin, close the game and remove only **BepInEx/plugins/MoonSweepGuide/MoonSweepGuide.dll**. If a newly added loader prevents launch, close the game and rename that loader's **winhttp.dll** to **winhttp.dll.disabled**. This disables other mods using the same loader. Keep any pre-existing mod setup intact.
 
-Check `BepInEx\LogOutput.log` for **Moon Sweep Guide**, the reported width in metres and any errors. Share only the relevant lines after removing personal information.
+Check `BepInEx\LogOutput.log` for **Moon Sweep Guide** (the original plugin name), the reported width in metres and any errors. Share only the relevant lines after removing personal information.
 
 ## Development
 
