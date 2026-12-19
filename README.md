@@ -2,17 +2,27 @@
 
 **By Dev.Goetia**
 
-[**Download the plugin for Windows x64**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases) · [Plugin source](plugin/Plugin.cs)
+[**Download Windows x64 Setup**](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuideSetup.exe) · [Plugin only](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases/latest/download/MoonSweepGuide.zip) · [Release notes](https://github.com/GoetiaWW/Moon-Sweep-Guide/releases)
+
+## Automatic installation
+
+1. Close Moon Sweepers and run **MoonSweepGuideSetup.exe** on Windows 10 or 11 x64 with .NET Framework 4.8.
+2. Check the detected Steam folder and click **Yes**. If Steam detection fails, select the folder containing MoonSweepers.exe.
+3. Launch the game through Steam. Allow a few minutes for the first launch. Drive a sweeper and press **F8** to toggle the lines.
+
+Setup is unsigned. It includes the plugin and downloads the [unofficial BepInEx pack 0.1.0](https://github.com/Andrew1431/MoonSweepers-BepInExPack/releases/tag/v0.1.0) from GitHub, checking its SHA-256 before extraction. Internet and write access to the game folder are required. If another loader is present, setup stops to preserve it. See manual installation below.
+
+## Features
 
 Two narrow lines mark the projected edges of your next pass in **Moon Sweepers**. The lines turn with the vehicle and follow the ground. The guide reads the game's current cleaning width every frame, so a suction change or a width upgrade can move both lines automatically.
 
 **F8** hides or shows the guides. Active brushes use mint green. Idle brushes use muted blue-gray. The guides disappear when you leave the vehicle. No calibration panel or filled box covers the driver.
 
-## Test release 1.1.0
+## Setup 1.1.1 · Plugin 1.1.0
 
-Built against locally generated references from Steam build 27529147 on Windows x64. Simulated tests cover steering, terrain slope, changing width, vehicle exit and visibility. Live gameplay verification is pending. The loader below is experimental and its author lists multiplayer as untested. Try a solo session first.
+Built against Steam build 27529147 on Windows x64. Game logs confirmed plugin startup and a live width reading. Visual alignment and multiplayer remain unverified. The loader is experimental. Try a solo session first.
 
-## Install
+## Manual installation
 
 1. Close Moon Sweepers. In Steam, right-click the game and select **Manage → Browse local files**.
 2. Use a BepInEx 6 IL2CPP installation compatible with Unity 6000.6 and metadata v108. For a clean game folder, the [unofficial Moon Sweepers pack 0.1.0](https://github.com/Andrew1431/MoonSweepers-BepInExPack/releases/tag/v0.1.0) is the build reference. Extract the contents of its **BepInExPack** folder beside **MoonSweepers.exe**. Avoid mixing different loaders or overwriting a working setup.
@@ -34,6 +44,8 @@ To remove the plugin, close the game and remove only the **MoonSweepGuide** fold
 Check `BepInEx\LogOutput.log` for **Moon Sweep Guide**, the reported width in metres and any errors. Share only the relevant lines after removing personal information.
 
 ## Development
+
+After building the plugin, run `installer\build.ps1` in Windows PowerShell to compile the installer. Run `installer\test.ps1` to test a real loader download and installation in a temporary game folder.
 
 Use the .NET 8 SDK and a local game installation that has generated **BepInEx/interop**. The plugin targets .NET 6. Replace the example path with your Steam game directory.
 
