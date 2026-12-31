@@ -25,12 +25,20 @@ static class GuideChecks
         var car = Object.Player.mountedVehicle = new MoonPrototypeVehicle { IsDriven=true, Cleaning=true };
         car.SweepingFrame.position = new Vector3(10,0,10);
         car.CleaningWidth = 2f;
+        Plugin.Thickness.Value = float.NaN;
         guide.LateUpdate();
         var left = LineRenderer.All[0];
         var right = LineRenderer.All[1];
         Assert(left.enabled && right.enabled && left.Points[0].X == 9 && right.Points[0].X == 11,
             "Both rails use half the live width");
         Assert(left.Points[0].Z == 12 && left.Points[10].Z > 15, "Start at brush offset and extend ahead");
+        Assert(left.widthMultiplier == .028f && right.widthMultiplier == .028f, "Default thickness for NaN");
+        Plugin.Length.Value = Plugin.Lift.Value = float.NaN;
+        guide.LateUpdate();
+        Assert(left.enabled && left.Points[10].Z == 15.4f && left.Points[10].Y == .055f,
+            "Default reach and lift for NaN");
+        Plugin.Length.Value = 3.4f;
+        Plugin.Lift.Value = .055f;
         car.CleaningWidth = 3.5f;
         car.SweepingFrame.forward = Vector3.UnitX;
         car.SweepingFrame.right = -Vector3.UnitZ;

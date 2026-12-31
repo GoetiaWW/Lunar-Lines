@@ -17,14 +17,15 @@ public sealed class Plugin : BasePlugin
 {
     internal static ManualLogSource Messages;
     internal static ConfigEntry<float> Length, Thickness, Lift;
+    internal const float DefaultLength = 3.4f, DefaultThickness = .028f, DefaultLift = .055f;
     internal static ConfigEntry<bool> ShowIdle;
 
     public override void Load()
     {
         Messages = Log;
-        Length = Config.Bind("Guide", "Length", 3.4f, "Length ahead of the brush in metres.");
-        Thickness = Config.Bind("Guide", "Thickness", .028f, "Rail width in metres.");
-        Lift = Config.Bind("Guide", "Lift", .055f, "Height above the ground in metres.");
+        Length = Config.Bind("Guide", "Length", DefaultLength, "Length ahead of the brush in metres.");
+        Thickness = Config.Bind("Guide", "Thickness", DefaultThickness, "Rail width in metres.");
+        Lift = Config.Bind("Guide", "Lift", DefaultLift, "Height above the ground in metres.");
         ShowIdle = Config.Bind("Guide", "ShowIdle", true, "Keep dim guides visible while the brushes are off.");
         AddComponent<SweepRails>();
         Log.LogInfo("Moon Sweep Guide 1.1.0 | By Dev.Goetia | F8 toggles the guides");
@@ -106,8 +107,8 @@ public sealed class SweepRails : MonoBehaviour
             if (paint.HasProperty("_BaseColor")) paint.SetColor("_BaseColor",tint);
             else paint.color = tint;
 
-            float reach = Math.Clamp(Plugin.Length.Value, .5f, 12f);
-            float lift = Math.Clamp(Plugin.Lift.Value, .01f, .30f);
+            float reach = GuideValue(Plugin.Length.Value, Plugin.DefaultLength, .5f, 12f);
+            float lift = GuideValue(Plugin.Lift.Value, Plugin.DefaultLift, .01f, .30f);
             var world = vehicle.World;
             var half = across * (width * .5f);
             for (int i = 0; i <= Steps; i++)
@@ -134,6 +135,9 @@ public sealed class SweepRails : MonoBehaviour
         }
     }
 
+    static float GuideValue(float value, float fallback, float min, float max) =>
+        float.IsNaN(value) ? fallback : Math.Clamp(value, min, max);
+
     void CreateRails()
     {
         Clear();
@@ -154,7 +158,7 @@ public sealed class SweepRails : MonoBehaviour
         rail.sharedMaterial = paint;
         rail.useWorldSpace = true;
         rail.positionCount = Steps + 1;
-        float thickness = Math.Clamp(Plugin.Thickness.Value,.01f,.15f);
+        float thickness = GuideValue(Plugin.Thickness.Value, Plugin.DefaultThickness, .01f, .15f);
         rail.widthMultiplier = thickness;
         rail.shadowCastingMode = ShadowCastingMode.Off;
         rail.receiveShadows = false;
